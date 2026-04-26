@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Hand Tracking AR Blaster</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MediaPipe Hand Tracking -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+  <video id="video" autoplay playsinline></video>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud">
+    <div class="topbar">
+      <div>Score<br><span id="score">0</span></div>
+      <div>Time<br><span id="time">60</span>s</div>
+      <div>Lives<br><span id="lives">❤️❤️❤️</span></div>
+      <div>Combo<br>x<span id="combo">1</span></div>
+    </div>
+    <div id="msg">Tap Start. Show your hand to camera.</div>
+  </div>
+
+  <div id="startScreen" class="screen">
+    <h1>🖐️ AR Hand Blaster</h1>
+    <p>Move your index finger in air. Touch enemies with your finger to destroy them.</p>
+    <div class="rules">
+      🔴 Red ball = hit it<br>
+      💣 Black bomb = avoid it<br>
+      🔵 Blue power = bonus<br>
+      👆 Use index finger tip
+    </div>
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <div id="endScreen" class="screen hidden">
+    <h1>Game Over</h1>
+    <h2>Score: <span id="finalScore">0</span></h2>
+    <p id="rank"></p>
+    <button onclick="location.reload()">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
